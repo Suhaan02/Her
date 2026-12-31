@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Little Secret Just For You 💖</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Fredoka, Bubblegum Sans & Pacifico (Cute Bubbly) + JetBrains Mono (Terminal) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bubblegum+Sans&family=Fredoka:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Pacifico&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --barbie-hot: #ff4fa3;
+      --barbie-soft: #ff9ed2;
+      --barbie-blush: #ffe3f1;
+      --gold-glow: #ffd166;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Fredoka', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+      background-color: #ffe3f1;
+      transition: background-color 0.8s ease;
+    }
+
+    .font-barbie {
+      font-family: 'Pacifico', cursive;
+    }
+
+    .font-bubbly {
+      font-family: 'Bubblegum Sans', 'Fredoka', cursive;
+    }
+
+    .font-mono-term {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    /* =========================================
+       PAGE 1: BARBIECORE DREAMY GRADIENT & GLASS
+       ========================================= */
+    .barbie-bg {
+      background: linear-gradient(135deg, #ffd6eb 0%, #ffb3d9 30%, #ffe6f2 60%, #ffc2e2 100%);
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    .gloss-card {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 20px 50px rgba(255, 79, 163, 0.22),
+        0 0 0 1px rgba(255, 158, 210, 0.35),
+        inset 0 2px 12px rgba(255, 255, 255, 0.85);
+    }
+
+    .btn-barbie {
+      background: linear-gradient(135deg, #ff5ca8 0%, #ff2e88 55%, #ff6db5 100%);
+      box-shadow:
+        0 10px 25px rgba(255, 46, 136, 0.38),
+        inset 0 2px 4px rgba(255, 255, 255, 0.55);
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+    }
+
+    .btn-barbie:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow:
+        0 14px 30px rgba(255, 46, 136, 0.48),
+        inset 0 2px 6px rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-barbie:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-18px) rotate(8deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(16px) rotate(-10deg); }
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 6s ease-in-out infinite;
+    }
+
+    .animate-float-reverse {
+      animation: floatReverse 7s ease-in-out infinite;
+    }
+
+    @keyframes playfulShake {
+      0%, 100% { transform: translateX(0); }
+      15% { transform: translateX(-10px) rotate(-1.2deg); }
+      30% { transform: translateX(10px) rotate(1.2deg); }
+      45% { transform: translateX(-8px) rotate(-0.8deg); }
+      60% { transform: translateX(8px) rotate(0.8deg); }
+      75% { transform: translateX(-4px); }
+      90% { transform: translateX(4px); }
+    }
+
+    .shake-now {
+      animation: playfulShake 0.52s ease;
+    }
+
+    @keyframes gemPulse {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px rgba(255, 46, 136, 0.55)); }
+      50% { transform: scale(1.18); filter: drop-shadow(0 0 14px rgba(255, 46, 136, 0.9)); }
+    }
+
+    .gem-active {
+      animation: gemPulse 1.8s ease-in-out infinite;
+    }
+
+    /* =========================================
+       PAGE 2: SLEEK TERMINAL COLLAGE FRAME
+       ========================================= */
+    .terminal-bg {
+      background: radial-gradient(circle at center, #14100d 0%, #070709 65%, #020203 100%);
+    }
+
+    .collage-frame {
+      box-shadow:
+        0 0 35px rgba(245, 179, 92, 0.22),
+        0 0 80px rgba(255, 79, 163, 0.12),
+        inset 0 0 0 1px rgba(245, 179, 92, 0.35);
+      border: 1px solid rgba(245, 179, 92, 0.45);
+    }
+
+    /* =========================================
+       PAGE 3: DREAMY ROMANTIC NEW YEAR PAGE
+       ========================================= */
+    .newyear-bg {
+      background: radial-gradient(circle at 20% 20%, #4b1d52 0%, transparent 45%),
+                  radial-gradient(circle at 80% 30%, #7d255c 0%, transparent 45%),
+                  radial-gradient(circle at 50% 85%, #a3326b 0%, transparent 50%),
+                  linear-gradient(160deg, #1a0b2e 0%, #2d1245 45%, #49174a 100%);
+    }
+
+    @keyframes bubblyBounce {
+      0%, 100% {
+        transform: translateY(0) scale(1);
+      }
+      50% {
+        transform: translateY(-10px) scale(1.03);
+      }
+    }
+
+    .bubbly-title {
+      background: linear-gradient(180deg, #fff5fa 0%, #ffb3d9 40%, #ff6db5 75%, #ffd166 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      filter: drop-shadow(0 6px 22px rgba(255, 79, 163, 0.65)) drop-shadow(0 2px 0 rgba(120, 12, 70, 0.7));
+      animation: bubblyBounce 2.8s ease-in-out infinite;
+    }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.25; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .twinkle-star {
+      animation: twinkle var(--dur, 3s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    @keyframes floatUpHeart {
+      0% { transform: translateY(0) scale(0.8) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.85; }
+      85% { opacity: 0.7; }
+      100% { transform: translateY(-105vh) scale(1.25) rotate(25deg); opacity: 0; }
+    }
+
+    .rising-heart {
+      animation: floatUpHeart var(--dur, 9s) linear infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 60;
+    }
+  </style>
+</head>
+<body class="min-h-screen w-full overflow-x-hidden">
+
+  <!-- Global Celebration Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- =========================================================
+       PAGE 1: CUTE BARBIECORE 3-QUESTION UNLOCK GATE
+       ========================================================= -->
+  <section id="page-1" class="barbie-bg relative min-h-screen w-full flex flex-col items-center justify-center p-4 sm:p-6 transition-all duration-700 overflow-hidden">
+
+    <!-- Floating Cute Decorations -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute top-6 left-[6%] text-3xl sm:text-5xl animate-float-slow opacity-85">🎀</div>
+      <div class="absolute top-14 right-[8%] text-2xl sm:text-4xl animate-float-reverse opacity-85">💖</div>
+      <div class="absolute bottom-14 left-[10%] text-2xl sm:text-4xl animate-float-reverse opacity-80">🌸</div>
+      <div class="absolute bottom-10 right-[9%] text-3xl sm:text-5xl animate-float-slow opacity-85">👑</div>
+      <div class="absolute top-1/3 left-[3%] text-xl sm:text-3xl animate-float-slow opacity-70">✨</div>
+      <div class="absolute top-2/5 right-[4%] text-xl sm:text-3xl animate-float-reverse opacity-70">💅</div>
+      <div class="absolute top-[75%] left-[20%] text-xl sm:text-2xl animate-float-slow opacity-60">💕</div>
+      <div class="absolute top-[20%] left-[22%] text-lg sm:text-2xl animate-float-reverse opacity-65">✨</div>
+    </div>
+
+    <!-- Main Quiz Container -->
+    <div class="relative z-10 w-full max-w-md sm:max-w-lg">
+      <!-- Top Header -->
+      <div class="text-center mb-5 sm:mb-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/75 backdrop-blur-md border border-pink-200 shadow-sm mb-3">
+          <span class="text-sm sm:text-base font-semibold text-pink-600 tracking-wide">🎀 Secret Love Lock</span>
+          <span class="text-sm">✨</span>
+        </div>
+        <h1 class="font-barbie text-3xl sm:text-4xl md:text-5xl text-pink-600 drop-shadow-[0_3px_10px_rgba(255,79,163,0.3)] leading-tight">
+          A Little Secret<br class="sm:hidden" /> Just For You 💖
+        </h1>
+        <p class="text-pink-700/85 text-sm sm:text-base font-medium mt-2">
+          Answer 3 cute questions to unlock your surprise!
+        </p>
+      </div>
+
+      <!-- Glowing 3-Heart Progress Bar -->
+      <div class="flex items-center justify-center gap-3 sm:gap-4 mb-5">
+        <div class="flex items-center gap-2">
+          <div id="gem-0" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 text-white flex items-center justify-center shadow-lg gem-active border-2 border-white transition-all duration-300">
+            <span class="text-base sm:text-lg">💗</span>
+          </div>
+          <span class="h-1 w-6 sm:w-10 rounded-full bg-pink-200 overflow-hidden">
+            <span id="line-0" class="block h-full w-0 bg-gradient-to-r from-pink-500 to-rose-400 transition-all duration-500"></span>
+          </span>
+        </div>
+        <div class="flex items-center gap-2">
+          <div id="gem-1" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/70 text-pink-400 flex items-center justify-center shadow border-2 border-pink-200 transition-all duration-300">
+            <span class="text-base sm:text-lg">🤍</span>
+          </div>
+          <span class="h-1 w-6 sm:w-10 rounded-full bg-pink-200 overflow-hidden">
+            <span id="line-1" class="block h-full w-0 bg-gradient-to-r from-pink-500 to-rose-400 transition-all duration-500"></span>
+          </span>
+        </div>
+        <div>
+          <div id="gem-2" class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/70 text-pink-400 flex items-center justify-center shadow border-2 border-pink-200 transition-all duration-300">
+            <span class="text-base sm:text-lg">🤍</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Glossy Question Card -->
+      <div id="quiz-card" class="gloss-card rounded-3xl p-6 sm:p-8 relative overflow-hidden transition-all duration-500">
+        <div class="absolute top-0 left-0 right-0 h-2 bg-gradient-to-r from-pink-300 via-pink-500 to-amber-300"></div>
+
+        <div class="flex items-center justify-between mb-4">
+          <span id="question-counter" class="text-xs sm:text-sm font-bold uppercase tracking-wider text-pink-500 bg-pink-100/90 px-3 py-1 rounded-full border border-pink-200">
+            Question 1 of 3
+          </span>
+          <span id="question-mascot" class="text-2xl sm:text-3xl animate-bounce" style="animation-duration: 2.5s;">🍔</span>
+        </div>
+
+        <h2 id="question-text" class="text-xl sm:text-2xl font-bold text-rose-900 leading-snug mb-5">
+          What is the place where we went on a date for the second time?
+        </h2>
+
+        <form id="answer-form" class="space-y-4">
+          <input
+            id="answer-input"
+            type="text"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            placeholder="Type your sweet answer here..."
+            class="w-full px-4 py-3.5 sm:py-4 rounded-2xl bg-white/90 border-2 border-pink-200 text-rose-900 placeholder-pink-300 font-medium text-base focus:outline-none focus:border-pink-500 focus:ring-4 focus:ring-pink-200/70 transition-all shadow-inner"
+          />
+
+          <div id="feedback-box" class="hidden rounded-2xl px-4 py-2.5 text-sm font-semibold text-center transition-all duration-300"></div>
+
+          <button
+            type="submit"
+            id="submit-btn"
+            class="btn-barbie w-full py-3.5 sm:py-4 rounded-2xl text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer flex items-center justify-center gap-2"
+          >
+            <span>Unlock Next Heart</span>
+            <span>💖</span>
+          </button>
+        </form>
+
+        <!-- Hint & Hubby's Code Peek -->
+        <div class="mt-5 pt-4 border-t border-pink-200/70 flex flex-col items-center gap-2.5">
+          <button
+            type="button"
+            id="hint-toggle-btn"
+            class="px-4 py-2 rounded-full bg-pink-100/90 hover:bg-pink-200/90 text-pink-600 text-sm font-semibold border border-pink-200 shadow-sm transition-all cursor-pointer flex items-center gap-1.5"
+          >
+            <span>Need a hint?</span>
+            <span>🎀</span>
+          </button>
+
+          <div id="hint-content" class="hidden w-full text-center px-4 py-2.5 rounded-2xl bg-amber-50/90 border border-amber-200 text-amber-800 text-sm font-semibold shadow-sm"></div>
+
+          <button
+            type="button"
+            id="peek-code-btn"
+            class="hidden px-4 py-2 rounded-full bg-gradient-to-r from-violet-500 to-pink-500 text-white text-xs sm:text-sm font-semibold shadow-md hover:scale-105 transition-all cursor-pointer"
+          >
+            💻 peek hubby's code
+          </button>
+        </div>
+      </div>
+
+      <p class="text-center text-pink-700/70 text-xs sm:text-sm font-medium mt-5">
+        Made with endless love &amp; sparkles for my favorite person 🌸
+      </p>
+    </div>
+  </section>
+
+  <!-- Smooth Transition Curtain -->
+  <div id="curtain-overlay" class="fixed inset-0 z-50 pointer-events-none opacity-0 flex flex-col items-center justify-center bg-[#070709] transition-opacity duration-700">
+    <div class="text-center px-6">
+      <div class="text-4xl sm:text-5xl mb-3 animate-pulse">💖</div>
+      <p id="curtain-text" class="font-mono-term text-amber-300 text-sm sm:text-base tracking-widest uppercase">
+        UNLOCKED // OPENING YOUR EYES...
+      </p>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       PAGE 2: THE ASCII EYE COLLAGE IMAGE REVEAL
+       (VERCEL TIP: Place `photo.jpg` in the same folder
+        as this `index.html`!)
+       ========================================================= -->
+  <section id="page-2" class="terminal-bg hidden relative min-h-screen w-full flex flex-col items-center justify-between p-4 sm:p-6 overflow-hidden">
+
+    <!-- Top Minimal Bar -->
+    <header class="w-full max-w-5xl flex items-center justify-between pb-3 border-b border-white/10">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_#fbbf24] animate-pulse"></span>
+        <span class="font-mono-term text-xs sm:text-sm text-amber-200/90 tracking-wider uppercase">
+          ASCII_MEMORIES // 4_FRAMES_LOCKED_IN_MY_HEART
+        </span>
+      </div>
+      <button onclick="goToPage(1)" class="font-mono-term text-[11px] sm:text-xs text-white/60 hover:text-pink-300 transition cursor-pointer px-2.5 py-1 rounded-lg border border-white/10 hover:border-pink-400/40">
+        ← Back
+      </button>
+    </header>
+
+    <!-- Center Framed Collage Image -->
+    <main class="flex-1 w-full max-w-5xl flex flex-col items-center justify-center my-5 sm:my-6">
+      <div class="collage-frame w-full rounded-2xl bg-black/80 p-2 sm:p-3 overflow-hidden relative">
+        <!--
+          IMPORTANT FOR VERCEL DEPLOYMENT:
+          Upload `photo.jpg` right beside this `index.html` file!
+        -->
+        <img
+          id="collage-img"
+          src="photo.jpg"
+          alt="ASCII Eyes Collage"
+          class="w-full h-auto max-h-[68vh] object-contain rounded-xl mx-auto block"
+        />
+
+        <!-- Graceful Fallback Helper (Only shown if photo.jpg is not found) -->
+        <div id="collage-fallback" class="hidden py-12 px-6 text-center flex-col items-center justify-center gap-4">
+          <div class="text-4xl">🖼️</div>
+          <p class="font-mono-term text-amber-200 text-sm sm:text-base max-w-md">
+            Put <span class="text-pink-300 font-semibold">photo.jpg</span> in the same Vercel folder as <span class="text-white">index.html</span>!
+          </p>
+          <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 border border-amber-300/40 text-amber-200 font-mono-term text-xs sm:text-sm transition">
+            <span>Select collage image</span>
+            <input type="file" accept="image/*" class="hidden" onchange="previewLocalCollage(event)" />
+          </label>
+        </div>
+      </div>
+
+      <p class="font-mono-term text-[11px] sm:text-xs text-amber-200/65 mt-3 text-center tracking-wide">
+        "Every glance, every smile — my favorite view forever."
+      </p>
+    </main>
+
+    <!-- Bottom Glowing Next Button -->
+    <footer class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 pb-2">
+      <button
+        onclick="openNewYearPage()"
+        class="btn-barbie px-8 py-3.5 sm:px-10 sm:py-4 rounded-full text-white font-bold text-base sm:text-lg tracking-wide cursor-pointer flex items-center gap-2.5 shadow-[0_0_30px_rgba(255,79,163,0.55)]"
+      >
+        <span>Open Your Surprise 💖</span>
+        <span class="text-xl">→</span>
+      </button>
+    </footer>
+  </section>
+
+  <!-- =========================================================
+       PAGE 3: FINAL DREAMY NEW YEAR PAGE
+       ========================================================= -->
+  <section id="page-3" class="newyear-bg hidden relative min-h-screen w-full flex flex-col items-center justify-center p-6 overflow-hidden">
+
+    <!-- Subtle Replay Buttons (Top-Left) -->
+    <div class="fixed top-4 left-4 z-30 flex items-center gap-2">
+      <button
+        onclick="goToPage(1)"
+        class="px-3.5 py-1.5 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/25 text-white/90 text-xs sm:text-sm font-medium transition cursor-pointer"
+      >
+        ↻ Replay
+      </button>
+      <button
+        onclick="goToPage(2)"
+        class="px-3 py-1.5 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white/80 text-xs sm:text-sm font-medium transition cursor-pointer"
+      >
+        Collage
+      </button>
+    </div>
+
+    <!-- Twinkling Night-Sky Sparkles & Rising Hearts Container -->
+    <div id="page3-decor" class="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true"></div>
+
+    <!-- Center Bubbly Display Text -->
+    <div class="relative z-20 text-center max-w-4xl mx-auto px-2">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-pink-200/35 text-pink-100 text-xs sm:text-sm font-semibold tracking-widest uppercase mb-5 shadow-lg">
+        <span>✨</span>
+        <span>Forever With You</span>
+        <span>✨</span>
+      </div>
+
+      <h1 class="font-bubbly bubbly-title text-5xl sm:text-6xl md:text-7xl lg:text-8xl leading-[1.08] tracking-wide select-none break-words">
+        HAPPPYYY NEWW<br />YEARR<br />WIFEYYYYYYYY
+      </h1>
+
+      <div class="mt-6 flex items-center justify-center gap-3 text-2xl sm:text-3xl animate-bounce" style="animation-duration: 2.2s;">
+        <span>💖</span>
+        <span>🥂</span>
+        <span>🌸</span>
+        <span>✨</span>
+        <span>💕</span>
+      </div>
+    </div>
+
+    <!-- Small Sweet Corner Message (Bottom-Right) -->
+    <div class="fixed bottom-5 right-5 z-30 max-w-[260px] sm:max-w-xs text-right">
+      <div class="inline-block px-4 py-2.5 rounded-2xl bg-white/10 backdrop-blur-md border border-pink-200/25 shadow-lg">
+        <p class="font-barbie text-sm sm:text-base text-pink-100/95 leading-relaxed">
+          u r my best gift in this world that u are my fate
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    /* =====================================================================
+       PAGE 1: 3-QUESTION UNLOCK GATE LOGIC
+       ===================================================================== */
+    const QUESTIONS = [
+      {
+        text: 'What is the place where we went on a date for the second time?',
+        hint: 'burger 🍔',
+        mascot: '🍔',
+        placeholder: 'e.g. somewhere super yummy...',
+        successMsg: 'Yasss! Original Burger Co! Best date ever 🍔💖',
+        validate: (raw) => {
+          const clean = raw.toLowerCase().replace(/[^a-z0-9\s]/g, '').replace(/\s+/g, ' ').trim();
+          return clean.includes('original burger');
+        }
+      },
+      {
+        text: "What is Mr Loumbdi's fav dish?",
+        hint: 'You + Table 😉',
+        mascot: '😏',
+        placeholder: 'Haha you already know this one...',
+        successMsg: 'OH MY!! Correct answer princess 😉🔥',
+        validate: (raw) => {
+          const clean = raw.toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+          return (clean.includes('me') && clean.includes('table')) || clean.includes('dining');
+        }
+      },
+      {
+        text: "How many times can u say 'i love you'?",
+        hint: 'be nerdy like ur hubby 💻',
+        mascot: '💻',
+        placeholder: 'for ( ; ;) { printf ("I love You") }',
+        successMsg: 'for ( ; ; ) { love++; } // UNLOCKED! 💖✨',
+        validate: (raw) => {
+          const stripped = raw.toLowerCase().replace(/\s+/g, '').replace(/;+$/g, '');
+          return stripped.includes('for(;;)') &&
+                 stripped.includes('printf') &&
+                 stripped.includes('iloveyou');
+        }
+      }
+    ];
+
+    const TEASING_ERRORS = [
+      'Nope, try again cutie! 😜',
+      'So close princess! Tap the hint ✨',
+      'Almost there, gorgeous! Think harder 💕',
+      'Aww try one more time baby! 🎀'
+    ];
+
+    let currentQ = 0;
+    let wrongAttempts = 0;
+
+    const quizCard = document.getElementById('quiz-card');
+    const qCounter = document.getElementById('question-counter');
+    const qMascot = document.getElementById('question-mascot');
+    const qText = document.getElementById('question-text');
+    const answerInput = document.getElementById('answer-input');
+    const answerForm = document.getElementById('answer-form');
+    const feedbackBox = document.getElementById('feedback-box');
+    const hintToggleBtn = document.getElementById('hint-toggle-btn');
+    const hintContent = document.getElementById('hint-content');
+    const peekCodeBtn = document.getElementById('peek-code-btn');
+    const submitBtn = document.getElementById('submit-btn');
+
+    function renderQuestion(idx) {
+      const q = QUESTIONS[idx];
+      qCounter.textContent = `Question ${idx + 1} of ${QUESTIONS.length}`;
+      qMascot.textContent = q.mascot;
+      qText.textContent = q.text;
+      answerInput.value = '';
+      answerInput.placeholder = q.placeholder;
+      hintContent.textContent = `💡 Hint: ${q.hint}`;
+      hintContent.classList.add('hidden');
+      feedbackBox.classList.add('hidden');
+      peekCodeBtn.classList.add('hidden');
+      wrongAttempts = 0;
+
+      submitBtn.innerHTML = idx === QUESTIONS.length - 1
+        ? '<span>Unlock The Surprise</span><span>✨</span>'
+        : '<span>Unlock Next Heart</span><span>💖</span>';
+
+      updateProgressGems(idx);
+      setTimeout(() => answerInput.focus(), 180);
+    }
+
+    function updateProgressGems(activeIdx) {
+      for (let i = 0; i < 3; i++) {
+        const gem = document.getElementById(`gem-${i}`);
+        if (i < activeIdx) {
+          gem.className = 'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-rose-500 to-pink-600 text-white flex items-center justify-center shadow-lg border-2 border-white transition-all duration-300';
+          gem.innerHTML = '<span class="text-base sm:text-lg">💖</span>';
+        } else if (i === activeIdx) {
+          gem.className = 'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-pink-400 to-pink-600 text-white flex items-center justify-center shadow-lg gem-active border-2 border-white transition-all duration-300';
+          gem.innerHTML = '<span class="text-base sm:text-lg">💗</span>';
+        } else {
+          gem.className = 'w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-white/70 text-pink-400 flex items-center justify-center shadow border-2 border-pink-200 transition-all duration-300';
+          gem.innerHTML = '<span class="text-base sm:text-lg">🤍</span>';
+        }
+      }
+      document.getElementById('line-0').style.width = activeIdx >= 1 ? '100%' : '0%';
+      document.getElementById('line-1').style.width = activeIdx >= 2 ? '100%' : '0%';
+    }
+
+    hintToggleBtn.addEventListener('click', () => {
+      hintContent.classList.toggle('hidden');
+    });
+
+    peekCodeBtn.addEventListener('click', () => {
+      const snippet = 'for ( ; ;) { printf ("I love You") }';
+      answerInput.value = snippet;
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = snippet;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      } catch (e) {}
+      showFeedback("Peeked hubby's code! Now hit Unlock ✨", 'success');
+    });
+
+    function showFeedback(msg, type) {
+      feedbackBox.textContent = msg;
+      feedbackBox.classList.remove('hidden', 'bg-rose-100', 'text-rose-700', 'border-rose-200', 'bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+      feedbackBox.classList.add('border');
+      if (type === 'error') {
+        feedbackBox.classList.add('bg-rose-100', 'text-rose-700', 'border-rose-200');
+      } else {
+        feedbackBox.classList.add('bg-emerald-100', 'text-emerald-700', 'border-emerald-200');
+      }
+    }
+
+    answerForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = answerInput.value || '';
+      const q = QUESTIONS[currentQ];
+
+      if (q.validate(val)) {
+        launchConfettiBurst(65);
+        showFeedback(q.successMsg, 'success');
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+          submitBtn.disabled = false;
+          if (currentQ < QUESTIONS.length - 1) {
+            currentQ++;
+            renderQuestion(currentQ);
+          } else {
+            updateProgressGems(3);
+            transitionWithCurtain(2, 'UNLOCKED // OPENING YOUR EYES...');
+          }
+        }, 1200);
+      } else {
+        wrongAttempts++;
+        showFeedback(TEASING_ERRORS[wrongAttempts % TEASING_ERRORS.length], 'error');
+        quizCard.classList.remove('shake-now');
+        void quizCard.offsetWidth;
+        quizCard.classList.add('shake-now');
+
+        if (currentQ === 2 && wrongAttempts >= 2) {
+          peekCodeBtn.classList.remove('hidden');
+        }
+      }
+    });
+
+    /* =====================================================================
+       PAGE NAVIGATION & TRANSITIONS
+       ===================================================================== */
+    let gentleConfettiTimer = null;
+
+    function goToPage(pageNum) {
+      document.getElementById('page-1').classList.add('hidden');
+      document.getElementById('page-2').classList.add('hidden');
+      document.getElementById('page-3').classList.add('hidden');
+
+      if (gentleConfettiTimer) {
+        clearInterval(gentleConfettiTimer);
+        gentleConfettiTimer = null;
+      }
+
+      if (pageNum === 1) {
+        document.body.style.backgroundColor = '#ffe3f1';
+        document.getElementById('page-1').classList.remove('hidden');
+        currentQ = 0;
+        renderQuestion(0);
+      } else if (pageNum === 2) {
+        document.body.style.backgroundColor = '#050507';
+        document.getElementById('page-2').classList.remove('hidden');
+      } else if (pageNum === 3) {
+        document.body.style.backgroundColor = '#1a0b2e';
+        document.getElementById('page-3').classList.remove('hidden');
+        initPage3Decor();
+        launchConfettiBurst(85);
+        gentleConfettiTimer = setInterval(() => launchConfettiBurst(18, true), 2600);
+      }
+    }
+
+    function transitionWithCurtain(targetPage, labelText) {
+      const curtain = document.getElementById('curtain-overlay');
+      const label = document.getElementById('curtain-text');
+      label.textContent = labelText;
+      curtain.classList.remove('pointer-events-none');
+      curtain.style.opacity = '1';
+
+      setTimeout(() => {
+        goToPage(targetPage);
+        setTimeout(() => {
+          curtain.style.opacity = '0';
+          curtain.classList.add('pointer-events-none');
+        }, 550);
+      }, 600);
+    }
+
+    function openNewYearPage() {
+      transitionWithCurtain(3, 'HAPPY NEW YEAR, WIFEY 💖');
+    }
+
+    /* =====================================================================
+       PAGE 2: COLLAGE FALLBACK HELPER
+       ===================================================================== */
+    function handleCollageMissing() {
+      const img = document.getElementById('collage-img');
+      const fb = document.getElementById('collage-fallback');
+      if (img) img.classList.add('hidden');
+      if (fb) {
+        fb.classList.remove('hidden');
+        fb.classList.add('flex');
+      }
+    }
+
+    const collageImgEl = document.getElementById('collage-img');
+    if (collageImgEl) {
+      collageImgEl.addEventListener('error', handleCollageMissing);
+      if (collageImgEl.complete && collageImgEl.naturalWidth === 0) {
+        handleCollageMissing();
+      }
+    }
+
+    function previewLocalCollage(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = document.getElementById('collage-img');
+        img.src = e.target.result;
+        img.classList.remove('hidden');
+        const fb = document.getElementById('collage-fallback');
+        fb.classList.add('hidden');
+        fb.classList.remove('flex');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    /* =====================================================================
+       PAGE 3: TWINKLING SPARKLES & FLOATING HEARTS
+       ===================================================================== */
+    let decorInitialized = false;
+    function initPage3Decor() {
+      if (decorInitialized) return;
+      decorInitialized = true;
+      const container = document.getElementById('page3-decor');
+
+      // Twinkling sparkles
+      for (let i = 0; i < 36; i++) {
+        const star = document.createElement('div');
+        star.textContent = i % 3 === 0 ? '✨' : '•';
+        star.className = 'twinkle-star absolute text-amber-200 select-none';
+        star.style.left = `${Math.random() * 100}%`;
+        star.style.top = `${Math.random() * 100}%`;
+        star.style.fontSize = i % 3 === 0 ? `${10 + Math.random() * 12}px` : `${12 + Math.random() * 10}px`;
+        star.style.setProperty('--dur', `${2 + Math.random() * 3.5}s`);
+        star.style.setProperty('--delay', `${Math.random() * 3}s`);
+        container.appendChild(star);
+      }
+
+      // Gently rising hearts
+      const heartSet = ['💖', '💕', '💗', '🌸', '✨'];
+      for (let i = 0; i < 16; i++) {
+        const h = document.createElement('div');
+        h.textContent = heartSet[i % heartSet.length];
+        h.className = 'rising-heart absolute -bottom-10 select-none';
+        h.style.left = `${Math.random() * 96}%`;
+        h.style.fontSize = `${16 + Math.random() * 20}px`;
+        h.style.setProperty('--dur', `${7 + Math.random() * 7}s`);
+        h.style.setProperty('--delay', `${Math.random() * 6}s`);
+        container.appendChild(h);
+      }
+    }
+
+    /* =====================================================================
+       HEART & SPARKLE CONFETTI ENGINE
+       ===================================================================== */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const cCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfettiBurst(count = 60, gentleTop = false) {
+      const colors = ['#ff4fa3', '#ff9ed2', '#ffd166', '#ff2e88', '#ffffff', '#e0aaff'];
+      const shapes = ['❤', '✨', '💖', '●', '★'];
+      for (let i = 0; i < count; i++) {
+        confettiParticles.push({
+          x: gentleTop ? Math.random() * window.innerWidth : window.innerWidth / 2,
+          y: gentleTop ? -20 : window.innerHeight * 0.45,
+          vx: (Math.random() - 0.5) * (gentleTop ? 4 : 14),
+          vy: gentleTop ? (1.5 + Math.random() * 2.5) : ((Math.random() - 1.1) * 14 - 2),
+          size: 10 + Math.random() * 14,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          shape: shapes[Math.floor(Math.random() * shapes.length)],
+          life: 1,
+          decay: gentleTop ? 0.005 : (0.012 + Math.random() * 0.012)
+        });
+      }
+      if (!confettiAnimId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      cCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < window.innerHeight + 40);
+      for (const p of confettiParticles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.life -= p.decay;
+        cCtx.globalAlpha = Math.max(0, p.life);
+        cCtx.fillStyle = p.color;
+        cCtx.font = `${p.size}px sans-serif`;
+        cCtx.fillText(p.shape, p.x, p.y);
+      }
+      cCtx.globalAlpha = 1;
+      if (confettiParticles.length > 0) {
+        confettiAnimId = requestAnimationFrame(animateConfetti);
+      } else {
+        confettiAnimId = null;
+      }
+    }
+
+    // Initialize Page 1
+    window.addEventListener('DOMContentLoaded', () => {
+      renderQuestion(0);
+    });
+  </script>
+</body>
+</html>
